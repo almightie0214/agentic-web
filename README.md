@@ -1,5 +1,8 @@
 # Agent Review Desk + Spec Scout
 
+[![CI](https://github.com/almightie0214/agentic-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/almightie0214/agentic-web/actions/workflows/ci.yml)
+[![Deploy Site A to GitHub Pages](https://github.com/almightie0214/agentic-web/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/almightie0214/agentic-web/actions/workflows/pages.yml)
+
 **Rules decide. Agents explain.** Agent Review Desk helps agent-network authors and
 reviewers spot publication mistakes before sharing a network: paste public JSON or
 load an example to get deterministic findings with locations and correction hints.

@@ -3,9 +3,11 @@ name: Deploy Site A to GitHub Pages
 on:
   push:
     branches: [main]
-    # Deploy only when the published Site A artifact or this workflow changes.
+    # Deploy only when the published Site A artifact, verifier, or this workflow changes.
     paths:
       - "site-a/**"
+      - "tools/**"
+      - "tests/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -17,7 +19,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run unit and conformance tests
+        run: npm test
+      - name: Run static repository conformance check
+        run: node tools/check-conformance.mjs
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: read
