@@ -1,3 +1,7 @@
 {
-  "commands": [["node", "--test", "tests/**/*.test.mjs"], ["node", "tools/check-conformance.mjs"]]
+  "prepare": [],
+  "checks": [
+    "node --test \"tests/**/*.test.mjs\"",
+    "node tools/check-conformance.mjs"
+  ]
 }
