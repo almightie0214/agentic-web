@@ -232,10 +232,17 @@ export async function checkConformance({ root = new URL('../', import.meta.url) 
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const report = await checkConformance();
+  const counts = { pass: 0, warning: 0, fail: 0 };
   for (const check of report.checks) {
-    console.log(`[${check.status}] ${check.site}${check.sample === undefined ? '' : `/sample:${check.sample}`}${check.networkName === undefined ? '' : `/${display(check.networkName)}`} ${check.ruleId} ${check.path}: ${check.message}`);
-    if (check.hint) console.log(`  ${check.hint}`);
+    const parts = [`[${check.status}] ${check.site}${check.sample === undefined ? '' : `/sample:${check.sample}`}${check.networkName === undefined ? '' : `/${display(check.networkName)}`} ${check.ruleId} ${check.path}: ${check.message}`];
+    if (check.hint) parts.push(`  ${check.hint}`);
+    const output = parts.join('\n');
+    console.log(output);
+    for (const line of output.split(/\r?\n/)) {
+      const status = /^\[(pass|warning|fail)\]/.exec(line)?.[1];
+      if (status) counts[status]++;
+    }
   }
-  console.log(`Static repository conformance: ${report.valid ? 'PASS' : 'FAIL'}. Browser behavior, exact-name loader refusal, live HTTPS/CORS, consent, keys, router isolation, private context, cycles, and execution-limit enforcement remain unverified. demo-kit must observe duplicate-agent and wrong explicit peer-name refusal before any model call in a real browser; Node does not run the vendor loader.`);
+  console.log(`Static repository conformance: ${report.valid ? 'PASS' : 'FAIL'} (pass ${counts.pass}, warning ${counts.warning}, fail ${counts.fail}). Browser behavior, exact-name loader refusal, live HTTPS/CORS, consent, keys, router isolation, private context, cycles, and execution-limit enforcement remain unverified. demo-kit must observe duplicate-agent and wrong explicit peer-name refusal before any model call in a real browser; Node does not run the vendor loader.`);
   process.exitCode = report.valid ? 0 : 1;
 }
