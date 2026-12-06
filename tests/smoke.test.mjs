@@ -329,9 +329,10 @@ test('smoke: merge gate and npm test use the test file glob', async () => {
   ]);
 
   assert.deepEqual(gate, {
-    commands: [['node', '--test', 'tests/**/*.test.mjs'], ['node', 'tools/check-conformance.mjs']],
+    prepare: [],
+    checks: ['node --test "tests/**/*.test.mjs"', 'node tools/check-conformance.mjs'],
   });
-  assert.equal(packageJSON.scripts.test, 'node --test "tests/**/*.test.mjs"');
+  assert.equal(packageJSON.scripts.test, gate.checks[0]);
 });
 
 function runtimeTest(name, check) {
